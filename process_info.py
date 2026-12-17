@@ -5,32 +5,31 @@ def get_processes():
     processes = []
 
     pids = psutil.pids()
+    process_list = []
 
     # Khởi tạo đo CPU cho từng process
     for pid in pids:
         if psutil.pid_exists(pid):
             proc = psutil.Process(pid)
             proc.cpu_percent()
+            process_list.append(proc)
 
     time.sleep(0.1)
 
     # Lấy thông tin từng process
-    for pid in pids:
-        if psutil.pid_exists(pid):
-            proc = psutil.Process(pid)
-
-            process = {
-                "pid": pid,
-                "ppid": proc.ppid(),
-                "name": proc.name(),
-                "user": proc.username(),
-                "status": proc.status(),
-                "priority": proc.nice(),
-                "cpu": proc.cpu_percent(),
-                "memory": proc.memory_info().rss / (1024*1024),
-                "command": " ".join(proc.cmdline())
-            }
-            processes.append(process)
+    for proc in process_list:
+        process = {
+            "pid": pid,
+            "ppid": proc.ppid(),
+            "name": proc.name(),
+            "user": proc.username(),
+            "status": proc.status(),
+            "priority": proc.nice(),
+            "cpu": proc.cpu_percent(),
+            "memory": proc.memory_info().rss / (1024*1024),
+            "command": " ".join(proc.cmdline())
+        }
+        processes.append(process)
     
     return processes
 
