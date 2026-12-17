@@ -12,7 +12,7 @@ def get_processes():
             proc = psutil.Process(pid)
             proc.cpu_percent()
 
-        time.sleep(0.1)
+    time.sleep(0.1)
 
     # Lấy thông tin từng process
     for pid in pids:
@@ -26,7 +26,8 @@ def get_processes():
                 "user": proc.username(),
                 "status": proc.status(),
                 "priority": proc.nice(),
-                "cpu": proc.memory_info().rss / (1024*1024),
+                "cpu": proc.cpu_percent(),
+                "memory": proc.memory_info().rss / (1024*1024),
                 "command": " ".join(proc.cmdline())
             }
             processes.append(process)
@@ -54,7 +55,7 @@ def get_process_details(pid):
         "priority": proc.nice(),
         "memory_mb": proc.memory_info().rss / (1024*1024),
         "create_time": time.strftime(
-            "%Y-%m-%d %H:%M: %S", time.localtime(proc.create_time())
+            "%Y-%m-%d %H:%M:%S", time.localtime(proc.create_time())
         ),
         "command": " ".join(proc.cmdline())
     }
