@@ -24,7 +24,7 @@ def get_processes():
                 "ppid": proc.ppid(),
                 "name": proc.name(),
                 "user": proc.username(),
-                "state": proc.status(),
+                "status": proc.status(),
                 "priority": proc.nice(),
                 "cpu": proc.memory_info().rss / (1024*1024),
                 "command": " ".join(proc.cmdline())
