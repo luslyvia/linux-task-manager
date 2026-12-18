@@ -19,7 +19,7 @@ def get_processes():
     # Lấy thông tin từng process
     for proc in process_list:
         process = {
-            "pid": pid,
+            "pid": proc.pid,
             "ppid": proc.ppid(),
             "name": proc.name(),
             "user": proc.username(),
