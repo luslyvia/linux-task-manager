@@ -1,8 +1,7 @@
 ALLOWED_SORT_KEYS = ["pid", "name", "cpu", "memory", "priority"]
 
 ALLOWED_STATUS = [
-    "running", "sleeping", "disk-sleep", "stopped", "tracing-stop",
-    "zombie", "dead", "wake-kill", "waking", "idle", "parked"
+    "running", "sleeping", "stopped", "zombie", "idle"
 ]
 
 
