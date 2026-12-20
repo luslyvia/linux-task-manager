@@ -41,15 +41,10 @@ linux-process-manager/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-├── core/
-│   ├── __init__.py
-│   ├── process_info.py
-│   ├── system_monitor.py
-│   ├── process_search_sort.py
-│   └── process_control.py
-└── tests/
-    ├── __init__.py
-    └── test_process_control.py
+├── process_info.py
+├── system_monitor.py
+├── process_search_sort.py
+└── process_control.py
 ```
 
 ## Shared conventions
