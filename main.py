@@ -1,13 +1,13 @@
 """CLI entry point for Linux Process Manager."""
 
-from core.process_info import get_processes, get_process_details
-from core.system_monitor import get_system_info
-from core.process_search_sort import (
+from process_info import get_processes, get_process_details
+from system_monitor import get_system_info
+from process_search_sort import (
     search_processes,
     sort_processes,
     filter_processes,
 )
-from core.process_control import suspend, resume, terminate, kill
+from process_control import suspend, resume, terminate, kill
 
 
 MENU = """

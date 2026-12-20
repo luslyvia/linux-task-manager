@@ -3,60 +3,60 @@ import time
 
 def get_processes():
     processes = []
-
-    pids = psutil.pids()
+    # Bước 1: Khởi tạo đo CPU
     process_list = []
-
-    # Khởi tạo đo CPU cho từng process
-    for pid in pids:
-        if psutil.pid_exists(pid):
-            proc = psutil.Process(pid)
+    for proc in psutil.process_iter():
+        try:
             proc.cpu_percent()
             process_list.append(proc)
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+            continue
 
     time.sleep(0.1)
 
-    # Lấy thông tin từng process
+    # Bước 2: Lấy thông tin (chỉ 1 lớp try...except gọn gàng)
     for proc in process_list:
-        process = {
-            "pid": proc.pid,
-            "ppid": proc.ppid(),
-            "name": proc.name(),
-            "user": proc.username(),
-            "status": proc.status(),
-            "priority": proc.nice(),
-            "cpu": proc.cpu_percent(),
-            "memory": proc.memory_info().rss / (1024*1024),
-            "command": " ".join(proc.cmdline())
-        }
-        processes.append(process)
-    
+        try:
+            with proc.oneshot():
+                processes.append({
+                    "pid": proc.pid,
+                    "ppid": proc.ppid(),
+                    "name": proc.name(),
+                    "user": proc.username(),
+                    "status": proc.status(),
+                    "priority": proc.nice(),
+                    "cpu": proc.cpu_percent(),
+                    "memory": proc.memory_info().rss / (1024 * 1024),
+                    "command": " ".join(proc.cmdline()) or proc.name()
+                })
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+            continue
+
     return processes
 
 # Lấy thông tin chi tiết process
 def get_process_details(pid):
-    if pid <= 0:
+    try:
+        pid = int(pid)
+        if pid <= 0:
+            return None
+
+        proc = psutil.Process(pid)
+        with proc.oneshot():
+            return {
+                "pid": proc.pid,
+                "name": proc.name(),
+                "status": proc.status(),
+                "username": proc.username(),
+                "ppid": proc.ppid(),
+                "children_count": len(proc.children()),
+                "num_threads": proc.num_threads(),
+                "priority": proc.nice(),
+                "memory_mb": proc.memory_info().rss / (1024 * 1024),
+                "create_time": time.strftime(
+                    "%Y-%m-%d %H:%M:%S", time.localtime(proc.create_time())
+                ),
+                "command": " ".join(proc.cmdline()) or proc.name()
+            }
+    except (ValueError, TypeError, psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
         return None
-
-    if not psutil.pid_exists(pid):
-        return None
-
-    proc = psutil.Process(pid)
-
-    details = {
-        "pid": proc.pid,
-        "name": proc.name(),
-        "status": proc.status(),
-        "username": proc.username(),
-        "ppid": proc.ppid(),
-        "children_count": len(proc.children()),
-        "num_threads": proc.num_threads(),
-        "priority": proc.nice(),
-        "memory_mb": proc.memory_info().rss / (1024*1024),
-        "create_time": time.strftime(
-            "%Y-%m-%d %H:%M:%S", time.localtime(proc.create_time())
-        ),
-        "command": " ".join(proc.cmdline())
-    }
-
-    return details
