@@ -248,7 +248,7 @@ def main():
             print("Exiting Linux Process Manager. Goodbye!")
             break
         else:
-            print("Invalid menu selection. Please choose from 0 to 10.")
+            print("Invalid menu selection. Please choose from 0 to 11.")
 
         input("\nPress Enter to return to the menu...")
 
