@@ -9,10 +9,18 @@ A terminal-based Linux process manager written in Python with `psutil`.
 
 ## Setup
 
+Install system dependencies (if not already installed):
+
 ```bash
 sudo apt update
 sudo apt install python3 python3-pip python3-venv git -y
+```
 
+Clone the repository and set up the virtual environment:
+
+```bash
+git clone [https://github.com/luslyvia/linux-task-manager.git](https://github.com/luslyvia/linux-task-manager.git)
+cd linux-task-manager
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -20,18 +28,22 @@ pip install -r requirements.txt
 
 ## Run
 
-From the project root:
+From the project root (with `venv` activated):
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 Some processes belong to other users or the operating system. Their information or control actions may require elevated permissions. Run with `sudo` only when necessary and only after understanding which processes you are managing.
 
+```bash
+sudo venv/bin/python main.py
+```
+
 ## Run tests
 
 ```bash
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 ## Project structure
