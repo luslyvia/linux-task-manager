@@ -1,10 +1,12 @@
 import psutil
 import time
 
+
 def get_processes():
     processes = []
-    # Bước 1: Khởi tạo đo CPU
     process_list = []
+
+    # Bước 1: Khởi tạo đo CPU
     for proc in psutil.process_iter():
         try:
             proc.cpu_percent()
@@ -14,10 +16,15 @@ def get_processes():
 
     time.sleep(0.1)
 
-    # Bước 2: Lấy thông tin (chỉ 1 lớp try...except gọn gàng)
+    # Bước 2: Lấy thông tin từng process
     for proc in process_list:
         try:
             with proc.oneshot():
+                try:
+                    command = " ".join(proc.cmdline())
+                except (psutil.ZombieProcess, psutil.AccessDenied):
+                    command = ""
+
                 processes.append({
                     "pid": proc.pid,
                     "ppid": proc.ppid(),
@@ -27,14 +34,14 @@ def get_processes():
                     "priority": proc.nice(),
                     "cpu": proc.cpu_percent(),
                     "memory": proc.memory_info().rss / (1024 * 1024),
-                    "command": " ".join(proc.cmdline()) or proc.name()
+                    "command": command or proc.name()
                 })
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             continue
 
     return processes
 
-# Lấy thông tin chi tiết process
+
 def get_process_details(pid):
     try:
         pid = int(pid)
@@ -43,6 +50,11 @@ def get_process_details(pid):
 
         proc = psutil.Process(pid)
         with proc.oneshot():
+            try:
+                command = " ".join(proc.cmdline())
+            except (psutil.ZombieProcess, psutil.AccessDenied):
+                command = ""
+
             return {
                 "pid": proc.pid,
                 "name": proc.name(),
@@ -56,7 +68,7 @@ def get_process_details(pid):
                 "create_time": time.strftime(
                     "%Y-%m-%d %H:%M:%S", time.localtime(proc.create_time())
                 ),
-                "command": " ".join(proc.cmdline()) or proc.name()
+                "command": command or proc.name()
             }
     except (ValueError, TypeError, psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
         return None
