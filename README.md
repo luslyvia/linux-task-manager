@@ -49,15 +49,21 @@ python3 -m unittest discover -s tests -v
 ## Project structure
 
 ```text
-linux-process-manager/
-├── main.py
-├── requirements.txt
+linux-task-manager/
+├── sample_data/
+│   ├── sample_processes.json
+│   ├── sample_processes_real.json
+│   └── sample_system_info.json
+├── .gitignore
 ├── README.md
+├── main.py
+├── process_control.py
 ├── process_info.py
-├── system_monitor.py
 ├── process_search_sort.py
 ├── process_tree.py
-└── process_control.py
+├── requirements.txt
+├── system_monitor.py
+└── test_with_sample.py
 ```
 
 ## Shared conventions
