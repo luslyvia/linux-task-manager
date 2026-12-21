@@ -41,7 +41,7 @@ def _format_value(value, suffix=""):
 def display_processes(processes):
     """Display process rows in a compact table."""
     if not processes:
-        print("\\nNo processes found.")
+        print("\nNo processes found.")
         return
 
     headers = ["PID", "PPID", "NAME", "USER", "STATUS", "CPU %", "RAM MB", "NICE"]
@@ -68,7 +68,7 @@ def display_processes(processes):
     print(line)
     for row in rows:
         print(" | ".join(row[i].ljust(widths[i]) for i in range(len(headers))))
-    print(f"\\nTotal processes displayed: {len(processes)}")
+    print(f"\nTotal processes displayed: {len(processes)}")
 
 
 def input_pid():
@@ -94,7 +94,7 @@ def show_process_details():
         print(f"Process with PID {pid} does not exist or cannot be accessed.")
         return
 
-    print("\\n========== PROCESS DETAILS ==========")
+    print("\n========== PROCESS DETAILS ==========")
     labels = [
         ("PID", "pid"),
         ("Name", "name"),
@@ -122,7 +122,7 @@ def handle_search():
 
 
 def handle_sort():
-    print("\\nSort by: 1. Name  2. CPU  3. RAM  4. PID")
+    print("\nSort by: 1. Name  2. CPU  3. RAM  4. PID")
     choices = {"1": "name", "2": "cpu", "3": "memory", "4": "pid"}
     choice = input("Choose sort key: ").strip()
     if choice not in choices:
@@ -162,7 +162,7 @@ def _format_duration(seconds):
 
 def show_system_info():
     info = get_system_info()
-    print("\\n========== SYSTEM INFORMATION ==========")
+    print("\n========== SYSTEM INFORMATION ==========")
     rows = [
         ("CPU Used", _format_value(info.get("cpu_used"), "%")),
         ("CPU Idle", _format_value(info.get("cpu_idle"), "%")),
@@ -250,11 +250,11 @@ def main():
         else:
             print("Invalid menu selection. Please choose from 0 to 10.")
 
-        input("\\nPress Enter to return to the menu...")
+        input("\nPress Enter to return to the menu...")
 
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\\nProgram interrupted. Goodbye!")
+        print("\nProgram interrupted. Goodbye!")
