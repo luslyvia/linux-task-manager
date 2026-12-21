@@ -43,7 +43,7 @@ sudo venv/bin/python main.py
 ## Run tests
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 test_with_sample.py
 ```
 
 ## Project structure
@@ -71,7 +71,6 @@ linux-task-manager/
 - Process-list RAM: MB (RSS).
 - System RAM: GB.
 - CPU values: percentage.
-- Uptime: seconds.
 - Priority: Linux nice value.
 - Unavailable values: `None`.
 - Process-control functions return `(success: bool, message: str)`.
