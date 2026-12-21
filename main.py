@@ -7,6 +7,7 @@ from process_search_sort import (
     sort_processes,
     filter_processes,
 )
+from process_tree import show_tree
 from process_control import suspend, resume, terminate, kill
 
 
@@ -23,6 +24,7 @@ MENU = """
 8. Terminate Process
 9. Kill Process
 10. System Information
+11. Process Tree
 
 0. Exit
 """
@@ -199,6 +201,21 @@ def handle_process_control(action):
     success, message = action_functions[action](pid)
     print(message)
 
+def handle_tree():
+    raw = input("Enter root PID (press Enter to show all): ").strip()
+
+    if raw == "":
+        show_tree(get_processes())
+        return
+
+    if not raw.isdigit():
+        print("Invalid PID. Please enter a positive integer.")
+        return
+
+    try:
+        show_tree(get_processes(), int(raw))
+    except ValueError as e:
+        print(e)
 
 def main():
     while True:
@@ -225,6 +242,8 @@ def main():
             handle_process_control("kill")
         elif choice == "10":
             show_system_info()
+        elif choice == "11":
+            handle_tree()
         elif choice == "0":
             print("Exiting Linux Process Manager. Goodbye!")
             break
