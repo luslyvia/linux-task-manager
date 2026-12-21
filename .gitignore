@@ -19,3 +19,4 @@ venv/
 *.log
 
 test.py
+generate_sample.py

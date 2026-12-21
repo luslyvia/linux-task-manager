@@ -1,0 +1,123 @@
+[
+  {
+    "pid": 1,
+    "ppid": 0,
+    "name": "systemd",
+    "user": "root",
+    "status": "sleeping",
+    "cpu": 0.0,
+    "memory": 12.5,
+    "priority": 0,
+    "command": "/sbin/init"
+  },
+  {
+    "pid": 100,
+    "ppid": 1,
+    "name": "sshd",
+    "user": "root",
+    "status": "sleeping",
+    "cpu": 0.0,
+    "memory": 8.0,
+    "priority": 0,
+    "command": "/usr/sbin/sshd -D"
+  },
+  {
+    "pid": 200,
+    "ppid": 100,
+    "name": "bash",
+    "user": "user",
+    "status": "sleeping",
+    "cpu": 0.1,
+    "memory": 5.0,
+    "priority": 0,
+    "command": "-bash"
+  },
+  {
+    "pid": 300,
+    "ppid": 200,
+    "name": "python3",
+    "user": "user",
+    "status": "running",
+    "cpu": 25.0,
+    "memory": 40.0,
+    "priority": 0,
+    "command": "python3 main.py"
+  },
+  {
+    "pid": 301,
+    "ppid": 200,
+    "name": "python3",
+    "user": "user",
+    "status": "sleeping",
+    "cpu": 1.5,
+    "memory": 30.0,
+    "priority": 0,
+    "command": "python3 server.py"
+  },
+  {
+    "pid": 400,
+    "ppid": 1,
+    "name": "Firefox",
+    "user": "user",
+    "status": "sleeping",
+    "cpu": 12.0,
+    "memory": 500.0,
+    "priority": 0,
+    "command": "/usr/lib/firefox/firefox"
+  },
+  {
+    "pid": 401,
+    "ppid": 400,
+    "name": "Web Content",
+    "user": "user",
+    "status": "idle",
+    "cpu": 3.0,
+    "memory": 200.0,
+    "priority": 0,
+    "command": "firefox -contentproc"
+  },
+  {
+    "pid": 500,
+    "ppid": 1,
+    "name": "vim",
+    "user": "user",
+    "status": "stopped",
+    "cpu": 0.0,
+    "memory": 10.0,
+    "priority": 0,
+    "command": "vim notes.txt"
+  },
+  {
+    "pid": 600,
+    "ppid": 200,
+    "name": "defunct",
+    "user": "user",
+    "status": "zombie",
+    "cpu": 0.0,
+    "memory": 0.0,
+    "priority": 0,
+    "command": ""
+  },
+  {
+    "pid": 700,
+    "ppid": 1,
+    "name": "cron",
+    "user": "root",
+    "status": "idle",
+    "cpu": 0.0,
+    "memory": 3.0,
+    "priority": 5,
+    "command": "/usr/sbin/cron -f"
+  },
+  {
+    "pid": 800,
+    "ppid": 999,
+    "name": "orphan",
+    "user": "user",
+    "status": "sleeping",
+    "cpu": 0.0,
+    "memory": 2.0,
+    "priority": 10,
+    "command": "./orphan"
+  }
+]
