@@ -16,11 +16,13 @@ def search_processes(processes, keyword):
     for process in processes:
         pid = str(process["pid"])
         name = process["name"].lower()
+        command = process["command"].lower()
 
-        if keyword in pid or keyword in name:
+        if keyword in pid or keyword in name or keyword in command:
             results.append(process)
 
     return results
+
 
 def sort_processes(processes, key, reverse=False):
     if key not in ALLOWED_SORT_KEYS:
@@ -30,6 +32,7 @@ def sort_processes(processes, key, reverse=False):
         return sorted(processes, key=lambda p: p["name"].lower(), reverse=reverse)
 
     return sorted(processes, key=lambda p: p[key], reverse=reverse)
+
 
 def filter_processes(processes, status):
     status = status.lower().strip()
